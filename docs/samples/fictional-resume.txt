@@ -1,0 +1,27 @@
+PRIYA NAIR (fictional sample — not a real person)
+Bengaluru, India · priya.nair@example.com
+
+SUMMARY
+Backend engineer with 5 years of experience building .NET services for logistics and payments.
+
+EXPERIENCE
+Software Engineer — Nimbus Logistics (fictional) | Jul 2021 – Present
+- Built RouteWise, a route-planning service in C# / .NET 8 that groups delivery orders into vehicle routes.
+- Designed the order-batching module that consumes orders from Azure Service Bus.
+- Reduced average dispatch planning time from 40 minutes to 25 minutes after the RouteWise rollout.
+- Wrote integration tests with xUnit and Testcontainers for SQL Server.
+
+Junior Developer — Kestrel Fintech (fictional) | Jun 2019 – Jun 2021
+- Maintained a payments reconciliation tool written in Python.
+- Automated daily settlement reports with SQL Server stored procedures.
+
+PROJECTS
+RouteWise (Nimbus Logistics)
+- Purpose: plan daily delivery routes for regional warehouses.
+- Tech: C#, .NET 8, Azure Service Bus, SQL Server, Docker.
+
+SKILLS
+C#, .NET 8, ASP.NET Core, Azure Service Bus, SQL Server, Python, Docker, xUnit, Git
+
+EDUCATION
+B.Tech in Computer Science — Coastal Institute of Technology (fictional), 2019

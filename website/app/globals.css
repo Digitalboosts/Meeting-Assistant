@@ -1,0 +1,339 @@
+@import "tailwindcss";
+
+/* Tailwind colors point at runtime CSS variables (inline) so a theme switch,
+   or a .force-dark island inside a light page, re-colors every utility. */
+@theme inline {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-ink-950: var(--ink-950);
+  --color-ink-900: var(--ink-900);
+  --color-ink-850: var(--ink-850);
+  --color-ink-800: var(--ink-800);
+  --color-ink-700: var(--ink-700);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-dim: var(--fg-dim);
+  --color-tint: var(--tint);
+  --color-inverse: var(--inverse);
+  --color-on-inverse: var(--on-inverse);
+
+  --color-iris: var(--iris);
+  --color-iris-soft: var(--iris-soft);
+  --color-sky: var(--sky);
+  --color-mint: var(--mint);
+  --color-amber: var(--amber);
+}
+
+@theme {
+  --animate-aurora: aurora 18s ease-in-out infinite alternate;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-blink: blink 1s steps(2, start) infinite;
+  --animate-pulse-ring: pulse-ring 1.6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  --animate-spin-slow: spin 6s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes aurora {
+    0% { transform: translate3d(-8%, -4%, 0) rotate(0deg) scale(1); }
+    50% { transform: translate3d(6%, 4%, 0) rotate(8deg) scale(1.08); }
+    100% { transform: translate3d(-2%, 8%, 0) rotate(-6deg) scale(0.96); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes blink {
+    to { visibility: hidden; }
+  }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--mint) 55%, transparent); }
+    100% { box-shadow: 0 0 0 14px transparent; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+}
+
+/* ---------- Theme tokens ---------- */
+
+:root,
+.force-dark {
+  --ink-950: #05050a;
+  --ink-900: #0a0a12;
+  --ink-850: #0e0e18;
+  --ink-800: #13131f;
+  --ink-700: #1c1c2b;
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.14);
+  --fg: #ededf3;
+  --fg-muted: #9a9ab0;
+  --fg-dim: #6b6b82;
+  --tint: #ffffff;
+  --inverse: #ffffff;
+  --on-inverse: #05050a;
+
+  --iris: #8b7cff;
+  --iris-soft: #b4abff;
+  --sky: #5cc8ff;
+  --mint: #3ee6a8;
+  --amber: #ffc46b;
+
+  --card-shadow: 0 0 0 0 transparent;
+  --nav-shadow: 0 10px 40px -12px rgb(0 0 0 / 0.8);
+  --aurora-opacity: 0.22;
+  --glow-opacity: 1;
+  color-scheme: dark;
+}
+
+/* Light theme: explicit choice, or the system preference when nothing is chosen. */
+:root[data-theme="light"] {
+  --ink-950: #f7f7fb;
+  --ink-900: #ffffff;
+  --ink-850: #f2f2f8;
+  --ink-800: #ebebf3;
+  --ink-700: #dedeea;
+  --line: rgb(20 20 50 / 0.09);
+  --line-strong: rgb(20 20 50 / 0.16);
+  --fg: #0c0c18;
+  --fg-muted: #52526b;
+  --fg-dim: #85859c;
+  --tint: #14142a;
+  --inverse: #0c0c18;
+  --on-inverse: #ffffff;
+
+  --iris: #6c5bff;
+  --iris-soft: #5644ee;
+  --sky: #0786cc;
+  --mint: #069669;
+  --amber: #b46400;
+
+  --card-shadow: 0 1px 2px rgb(20 20 50 / 0.04), 0 12px 32px -16px rgb(40 30 120 / 0.18);
+  --nav-shadow: 0 10px 30px -14px rgb(40 30 120 / 0.25);
+  --aurora-opacity: 0.16;
+  --glow-opacity: 0.55;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --ink-950: #f7f7fb;
+    --ink-900: #ffffff;
+    --ink-850: #f2f2f8;
+    --ink-800: #ebebf3;
+    --ink-700: #dedeea;
+    --line: rgb(20 20 50 / 0.09);
+    --line-strong: rgb(20 20 50 / 0.16);
+    --fg: #0c0c18;
+    --fg-muted: #52526b;
+    --fg-dim: #85859c;
+    --tint: #14142a;
+    --inverse: #0c0c18;
+    --on-inverse: #ffffff;
+
+    --iris: #6c5bff;
+    --iris-soft: #5644ee;
+    --sky: #0786cc;
+    --mint: #069669;
+    --amber: #b46400;
+
+    --card-shadow: 0 1px 2px rgb(20 20 50 / 0.04), 0 12px 32px -16px rgb(40 30 120 / 0.18);
+    --nav-shadow: 0 10px 30px -14px rgb(40 30 120 / 0.25);
+    --aurora-opacity: 0.16;
+    --glow-opacity: 0.55;
+    color-scheme: light;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--ink-950);
+}
+
+body {
+  background: var(--ink-950);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.force-dark {
+  color: var(--fg);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--iris) 35%, transparent);
+}
+
+/* ---------- Reusable surfaces ---------- */
+
+@utility glass {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ink-900) 72%, transparent),
+    color-mix(in srgb, var(--ink-900) 55%, transparent)
+  );
+  border: 1px solid var(--line);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+@utility text-gradient {
+  background: linear-gradient(100deg, var(--fg) 10%, var(--iris-soft) 45%, var(--sky) 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-gradient-mint {
+  background: linear-gradient(100deg, var(--mint), var(--sky));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hairline gradient border via mask */
+@utility ring-gradient {
+  position: relative;
+  box-shadow: var(--card-shadow);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      140deg,
+      color-mix(in srgb, var(--tint) 26%, transparent),
+      color-mix(in srgb, var(--tint) 5%, transparent) 40%,
+      color-mix(in srgb, var(--iris) 45%, transparent) 75%,
+      color-mix(in srgb, var(--sky) 35%, transparent)
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+/* Spinning conic border for the featured card */
+.conic-border {
+  position: relative;
+  isolation: isolate;
+}
+.conic-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--angle, 0deg), var(--iris), var(--sky), var(--mint), #ff7ac6, var(--iris));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: angle 5s linear infinite;
+  z-index: 1;
+  pointer-events: none;
+}
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes angle {
+  to { --angle: 360deg; }
+}
+@keyframes progress-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--tint) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--tint) 5%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+}
+
+.aurora-opacity {
+  opacity: var(--aurora-opacity);
+}
+.glow-opacity {
+  opacity: var(--glow-opacity);
+}
+
+.noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Cursor spotlight for cards: set --mx / --my from JS */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, -20%),
+    color-mix(in srgb, var(--iris) 14%, transparent),
+    transparent 45%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+.spotlight:hover::after {
+  opacity: 1;
+}
+
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.6rem;
+  border-radius: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--fg);
+  background: linear-gradient(180deg, var(--ink-700), var(--ink-800));
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 2px 0 0 color-mix(in srgb, var(--tint) 18%, transparent), inset 0 1px 0 color-mix(in srgb, var(--tint) 8%, transparent);
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

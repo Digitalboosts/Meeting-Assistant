@@ -1,0 +1,15 @@
+Senior Backend Engineer — Harbor Freight Tech (fictional company)
+
+ABOUT THE ROLE
+You will design event-driven backend services that track shipments in real time.
+
+REQUIREMENTS
+- 4+ years building backend services in C# / .NET.
+- Experience with message brokers (Azure Service Bus, Kafka or RabbitMQ).
+- Experience running services on Kubernetes.
+- Strong SQL skills.
+- Experience mentoring junior engineers.
+
+NICE TO HAVE
+- Logistics or supply-chain domain experience.
+- Observability with OpenTelemetry.

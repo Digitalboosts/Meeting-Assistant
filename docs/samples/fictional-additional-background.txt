@@ -1,0 +1,5 @@
+RouteWise details (fictional):
+- Why it existed: dispatchers planned routes by hand in spreadsheets, which took about 40 minutes every morning.
+- My exact contribution: I designed and implemented the order-batching module and its retry handling. Route optimisation itself was written by a teammate.
+- Challenge: order bursts at 7 am caused duplicate processing. Solution: I used Service Bus sessions keyed by warehouse plus idempotent writes.
+- Outcome: planning time dropped from 40 to 25 minutes (measured by the dispatch team over one month).

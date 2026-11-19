@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Opt-in REAL Gemini evaluation of profile-context answers with fictional documents. Not part of the automated test run. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\MeetingAssistant.Core\MeetingAssistant.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\docs\samples\*.txt" LinkBase="samples" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

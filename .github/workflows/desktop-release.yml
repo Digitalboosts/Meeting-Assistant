@@ -1,0 +1,81 @@
+name: Desktop release
+
+# Push a tag like v1.0.0 to build installers for both OSes and attach them to a GitHub Release.
+#   git tag v1.0.0 && git push origin v1.0.0
+# Or run manually from the Actions tab (workflow_dispatch) to test the build.
+#
+# Release asset names are STABLE (no version in them) so the website can link to:
+#   https://github.com/Digitalboosts/Meeting-Assistant/releases/latest/download/<name>
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version (e.g. 1.0.0)"
+        required: true
+        default: "1.0.0"
+
+permissions:
+  contents: write   # needed to create the Release
+
+jobs:
+  # ---------------- macOS: .dmg (Apple Silicon + Intel) ----------------
+  macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Build .dmg (arm64 + intel)
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"; [ -z "$VERSION" ] && VERSION="${{ github.event.inputs.version }}"
+          # the script hard-codes a Homebrew DOTNET_ROOT for local Macs; neutralize it on CI
+          sed -i '' 's#export DOTNET_ROOT=.*#:#' scripts/package-macos.sh
+          sed -i '' 's#export PATH="/opt/homebrew/opt/dotnet@10/bin:$PATH"#:#' scripts/package-macos.sh
+          chmod +x scripts/package-macos.sh
+          ./scripts/package-macos.sh arm64 "$VERSION"
+          ./scripts/package-macos.sh x64   "$VERSION"
+          mv dist/MeetingAssistant-*-osx-arm64.dmg dist/MeetingAssistant-macos-arm64.dmg
+          mv dist/MeetingAssistant-*-osx-x64.dmg   dist/MeetingAssistant-macos-intel.dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-dmg
+          path: dist/MeetingAssistant-macos-*.dmg
+
+  # ---------------- Windows: single-file .exe ----------------
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Publish win-x64 (self-contained single file)
+        shell: pwsh
+        run: |
+          $v = "${{ github.ref_name }}".TrimStart('v'); if (-not $v) { $v = "${{ github.event.inputs.version }}" }
+          dotnet publish src/MeetingAssistant.Desktop `
+            -c Release -f net10.0-windows -r win-x64 --self-contained true `
+            -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:Version=$v -o dist/win
+          Copy-Item "dist/win/MeetingAssistant.exe" "dist/MeetingAssistant-windows-x64.exe"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-exe
+          path: dist/MeetingAssistant-windows-x64.exe
+
+  # ---------------- Publish a GitHub Release with both ----------------
+  release:
+    needs: [macos, windows]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/')
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: artifacts }
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/**/*
+          generate_release_notes: true

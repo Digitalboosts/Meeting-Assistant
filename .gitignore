@@ -4,3 +4,6 @@ artifacts/
 *.user
 .vs/
 TestResults/
+
+# desktop build output
+dist/

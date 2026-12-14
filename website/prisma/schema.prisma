@@ -1,14 +1,15 @@
-// Meeting Assistant — data model.
-// Dev uses SQLite (file:./dev.db). For production, switch `provider` to "postgresql"
-// and point DATABASE_URL at your Postgres instance — the schema is portable.
+// Meeting Assistant — data model (PostgreSQL, e.g. Neon/Supabase).
+// `url` is the pooled connection (used at runtime); `directUrl` is the direct/unpooled
+// connection used for migrations and `prisma db push`.
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
 }
 
 enum Role {

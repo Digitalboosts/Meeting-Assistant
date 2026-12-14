@@ -9,6 +9,16 @@ export const site = {
   apiKeyUrl: "https://aistudio.google.com/apikey",
 };
 
+// TODO: fill these with your REAL business details before going live. Razorpay
+// checks that these match your account during activation, and the legal pages use them.
+export const company = {
+  legalName: "[Your Registered Business Name]",
+  supportEmail: "support@example.com",
+  phone: "[Your phone number]",
+  address: "[Your registered business address]",
+  country: "India",
+};
+
 // TODO: replace the placeholder amounts and checkout links with your real ones.
 export const pricing = {
   currency: "₹",

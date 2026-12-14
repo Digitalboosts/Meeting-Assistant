@@ -203,28 +203,40 @@ export function Footer() {
         <div className="max-w-sm">
           <Logo />
           <p className="mt-4 text-sm leading-relaxed text-fg-dim">
-            A personal, bring-your-own-key app. Get participants&apos; permission before you transcribe them. Not
+            A private companion for your calls. Get participants&apos; permission before you transcribe them. Not
             affiliated with Zoom, Microsoft or Google.
           </p>
         </div>
-        <div className="grid grid-cols-2 gap-x-14 gap-y-3 text-sm">
-          {[
-            ["How it works", "#how"],
-            ["Features", "#features"],
-            ["Screen share", "#stealth"],
-            ["Privacy", "#privacy"],
-            ["Pricing", "#pricing"],
-            ["FAQ", "#faq"],
-          ].map(([l, h]) => (
-            <a key={h} href={h} className="text-fg-muted transition-colors hover:text-fg">
-              {l}
-            </a>
-          ))}
+        <div className="flex gap-x-14 gap-y-3 text-sm">
+          <div className="grid gap-y-3">
+            {[
+              ["How it works", "#how"],
+              ["Features", "#features"],
+              ["Pricing", "#pricing"],
+              ["FAQ", "#faq"],
+            ].map(([l, h]) => (
+              <a key={h} href={h} className="text-fg-muted transition-colors hover:text-fg">
+                {l}
+              </a>
+            ))}
+          </div>
+          <div className="grid gap-y-3">
+            {[
+              ["Terms", "/terms"],
+              ["Privacy", "/privacy"],
+              ["Refunds", "/refund"],
+              ["Contact", "/contact"],
+            ].map(([l, h]) => (
+              <a key={h} href={h} className="text-fg-muted transition-colors hover:text-fg">
+                {l}
+              </a>
+            ))}
+          </div>
         </div>
       </div>
       <div className="mx-auto mt-10 flex max-w-6xl items-center justify-between border-t border-line pt-6 font-mono text-xs text-fg-dim">
         <span>© {new Date().getFullYear()} Meeting Assistant</span>
-        <span>Made for Windows</span>
+        <span>Windows &amp; macOS</span>
       </div>
     </footer>
   );

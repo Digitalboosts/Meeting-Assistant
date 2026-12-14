@@ -1,0 +1,61 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MeetingAssistant.Desktop.Views.PopupWindow"
+        Title="Meeting Assistant"
+        Width="420" Height="540"
+        MinWidth="300" MinHeight="260"
+        Topmost="True"
+        ShowInTaskbar="False"
+        SystemDecorations="None"
+        Background="#0e0e18">
+  <Border BorderBrush="#2a2a3d" BorderThickness="1" CornerRadius="10">
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="2">
+
+      <!-- Header (drag to move) -->
+      <Border x:Name="Header" Grid.Row="0" Background="#13131f" CornerRadius="9,9,0,0" Padding="12,8">
+        <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto">
+          <Ellipse x:Name="StatusDot" Grid.Column="0" Width="8" Height="8" Fill="#3ee6a8"
+                   VerticalAlignment="Center" Margin="0,0,8,0" />
+          <TextBlock x:Name="StatusText" Grid.Column="1" Text="Starting…" Foreground="#9a9ab0"
+                     FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+          <Border x:Name="ProtectBadge" Grid.Column="2" Background="#13371f" CornerRadius="5"
+                  Padding="6,2" Margin="4,0" IsVisible="False">
+            <TextBlock Text="Hidden" Foreground="#3ee6a8" FontSize="10" />
+          </Border>
+          <Button x:Name="ListenToggle" Grid.Column="3" Content="Pause" Click="OnToggleListen"
+                  Background="Transparent" Foreground="#9a9ab0" FontSize="11" Padding="8,2" />
+          <Button x:Name="CloseBtn" Grid.Column="4" Content="✕" Click="OnClose"
+                  Background="Transparent" Foreground="#9a9ab0" FontSize="12" Padding="8,2" />
+        </Grid>
+      </Border>
+
+      <!-- Question -->
+      <Border Grid.Row="1" Padding="14,12,14,4">
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBlock x:Name="QuestionText" Grid.Column="0" Text="Waiting for a question…"
+                     Foreground="#ededf3" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" />
+          <Button x:Name="AnswerBtn" Grid.Column="1" Content="Answer ▶" Click="OnAnswerCurrent"
+                  Background="#8b7cff" Foreground="#05050a" FontSize="11" Padding="8,3"
+                  VerticalAlignment="Top" Margin="8,0,0,0" IsVisible="False" />
+        </Grid>
+      </Border>
+
+      <!-- Answer -->
+      <ScrollViewer x:Name="AnswerScroll" Grid.Row="2" Padding="14,4,14,10"
+                    VerticalScrollBarVisibility="Auto">
+        <SelectableTextBlock x:Name="AnswerText" Text="" Foreground="#c7c7d6" FontSize="14"
+                             TextWrapping="Wrap" LineHeight="21" />
+      </ScrollViewer>
+
+      <!-- Ask anything -->
+      <Border Grid.Row="3" Background="#13131f" CornerRadius="0,0,9,9" Padding="10">
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBox x:Name="AskBox" Grid.Column="0" Watermark="Ask anything…" KeyDown="OnAskKeyDown"
+                   Background="#1c1c2b" Foreground="#ededf3" BorderBrush="#2a2a3d" />
+          <Button x:Name="SendBtn" Grid.Column="1" Content="Send" Click="OnAsk" Margin="8,0,0,0"
+                  Background="#8b7cff" Foreground="#05050a" FontWeight="SemiBold" Padding="12,0" />
+        </Grid>
+      </Border>
+    </Grid>
+  </Border>
+</Window>

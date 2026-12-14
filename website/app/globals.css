@@ -320,6 +320,16 @@ body {
   box-shadow: 0 2px 0 0 color-mix(in srgb, var(--tint) 18%, transparent), inset 0 1px 0 color-mix(in srgb, var(--tint) 8%, transparent);
 }
 
+.legal a {
+  color: var(--iris-soft);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.legal ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+
 .scrollbar-none {
   scrollbar-width: none;
 }

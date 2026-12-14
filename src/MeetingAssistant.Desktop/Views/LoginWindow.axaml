@@ -1,0 +1,35 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MeetingAssistant.Desktop.Views.LoginWindow"
+        Title="Meeting Assistant — Sign in"
+        Width="380" Height="460"
+        WindowStartupLocation="CenterScreen"
+        CanResize="False"
+        Background="#0a0a12">
+  <Border Padding="28">
+    <StackPanel Spacing="14">
+      <TextBlock Text="Meeting Assistant" FontSize="20" FontWeight="SemiBold" Foreground="#ededf3" />
+      <TextBlock Text="Sign in with your dashboard account." Foreground="#9a9ab0" FontSize="13" />
+
+      <StackPanel Spacing="6" Margin="0,8,0,0">
+        <TextBlock Text="Email" Foreground="#ededf3" FontSize="12" />
+        <TextBox x:Name="EmailBox" Watermark="you@example.com" />
+      </StackPanel>
+
+      <StackPanel Spacing="6">
+        <TextBlock Text="Password" Foreground="#ededf3" FontSize="12" />
+        <TextBox x:Name="PasswordBox" PasswordChar="●" Watermark="Your password" />
+      </StackPanel>
+
+      <TextBlock x:Name="ErrorText" Foreground="#ff8080" FontSize="12" TextWrapping="Wrap" IsVisible="False" />
+
+      <Button x:Name="SignInButton" Content="Sign in" HorizontalAlignment="Stretch"
+              HorizontalContentAlignment="Center" Click="OnSignIn"
+              Background="#8b7cff" Foreground="#05050a" FontWeight="SemiBold" Height="40" />
+
+      <TextBlock x:Name="StatusText" Foreground="#6b6b82" FontSize="11" TextWrapping="Wrap" />
+      <TextBlock Text="No account? Create one on the website first."
+                 Foreground="#6b6b82" FontSize="11" TextWrapping="Wrap" />
+    </StackPanel>
+  </Border>
+</Window>

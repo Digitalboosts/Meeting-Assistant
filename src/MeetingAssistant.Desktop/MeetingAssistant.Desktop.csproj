@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Cross-platform (Windows + macOS) thin client built on Avalonia.
+       Reuses MeetingAssistant.Core for audio math, segmentation and question detection.
+       The Gemini key lives on the server; this app talks only to our backend. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- net10.0 runs on macOS/Linux; net10.0-windows adds WASAPI loopback. Both build on macOS
+         thanks to EnableWindowsTargeting (set in Directory.Build.props). -->
+    <TargetFrameworks>net10.0;net10.0-windows</TargetFrameworks>
+    <RootNamespace>MeetingAssistant.Desktop</RootNamespace>
+    <AssemblyName>MeetingAssistant</AssemblyName>
+    <Nullable>enable</Nullable>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets/**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.2.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.2.1" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.2.1" />
+  </ItemGroup>
+
+  <!-- Windows-only: system-audio loopback via WASAPI. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0-windows'">
+    <PackageReference Include="NAudio" Version="2.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MeetingAssistant.Core\MeetingAssistant.Core.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,129 @@
+// Meeting Assistant — data model.
+// Dev uses SQLite (file:./dev.db). For production, switch `provider` to "postgresql"
+// and point DATABASE_URL at your Postgres instance — the schema is portable.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum PlanTier {
+  FREE
+  MONTHLY
+  YEARLY
+}
+
+enum SubStatus {
+  TRIAL
+  ACTIVE
+  PAST_DUE
+  CANCELLED
+  EXPIRED
+}
+
+model User {
+  id                 String        @id @default(cuid())
+  email              String        @unique
+  name               String?
+  passwordHash       String
+  role               Role          @default(USER)
+  razorpayCustomerId String?
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  subscription       Subscription?
+  config             UserConfig?
+  usage              UsageRecord[]
+  devices            DeviceToken[]
+  payments           Payment[]
+}
+
+model Subscription {
+  id                     String     @id @default(cuid())
+  userId                 String     @unique
+  user                   User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tier                   PlanTier   @default(FREE)
+  status                 SubStatus  @default(TRIAL)
+  razorpaySubscriptionId String?    @unique
+  currentPeriodEnd       DateTime?
+  cancelAtPeriodEnd      Boolean    @default(false)
+  createdAt              DateTime   @default(now())
+  updatedAt              DateTime   @updatedAt
+}
+
+// One row per user per UTC day. Used to enforce per-plan caps cheaply and to
+// show usage in the dashboard / admin. `day` is "YYYY-MM-DD".
+model UsageRecord {
+  id                   String   @id @default(cuid())
+  userId               String
+  user                 User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  day                  String
+  transcriptionSeconds Float    @default(0)
+  answerCount          Int      @default(0)
+  inputTokens          Int      @default(0)
+  outputTokens         Int      @default(0)
+
+  @@unique([userId, day])
+  @@index([day])
+}
+
+// All meeting configuration lives here (set from the dashboard, pulled by the app).
+model UserConfig {
+  userId            String   @id
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  transcribeModel   String   @default("gemini-3.5-flash-lite")
+  answerModel       String   @default("gemini-3.5-flash-lite")
+  spokenLangHint    String   @default("auto")        // auto | en-IN+hi | en | hi
+  answerLanguage    String   @default("en")          // en | hi | hinglish
+  answerLength      String   @default("short")       // short | detailed
+  autoAnswer        Boolean  @default(false)
+
+  useProfileContext Boolean  @default(false)
+  includeResume     Boolean  @default(true)
+  includeJd         Boolean  @default(true)
+  includeBackground Boolean  @default(true)
+  resumeText        String   @default("")
+  jdText            String   @default("")
+  backgroundText    String   @default("")
+
+  updatedAt         DateTime @updatedAt
+}
+
+// Opaque tokens the desktop app uses to call the AI proxy. Only the hash is stored.
+model DeviceToken {
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash  String    @unique
+  label      String    @default("Desktop app")
+  lastSeenAt DateTime?
+  revoked    Boolean   @default(false)
+  createdAt  DateTime  @default(now())
+
+  @@index([userId])
+}
+
+// Audit log of Razorpay payment events, for the admin revenue view.
+model Payment {
+  id                  String   @id @default(cuid())
+  userId              String?
+  user                User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  razorpayPaymentId   String?  @unique
+  razorpayEventId     String?  @unique
+  amount              Int      @default(0)   // in paise
+  currency            String   @default("INR")
+  status              String   @default("captured")
+  createdAt           DateTime @default(now())
+
+  @@index([userId])
+}

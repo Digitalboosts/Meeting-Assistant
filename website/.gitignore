@@ -4,3 +4,9 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 .vercel
+
+# secrets & local database
+.env
+.env*.local
+prisma/dev.db
+prisma/dev.db-journal

@@ -53,7 +53,13 @@ export function Nav() {
         <div className="flex items-center gap-2">
           <ThemeToggle />
           <a
-            href="#pricing"
+            href="/login"
+            className="hidden h-9 items-center rounded-full px-3.5 text-sm font-medium text-fg-muted transition-colors hover:text-fg sm:inline-flex"
+          >
+            Sign in
+          </a>
+          <a
+            href="/signup"
             className="hidden h-9 items-center gap-1.5 rounded-full bg-inverse px-4 text-sm font-medium text-on-inverse transition-transform hover:scale-[1.03] sm:inline-flex"
           >
             Get started <ArrowRight className="size-3.5" />
@@ -90,7 +96,14 @@ export function Nav() {
               </a>
             ))}
             <a
-              href="#pricing"
+              href="/login"
+              onClick={() => setOpen(false)}
+              className="mt-2 flex h-11 items-center justify-center rounded-2xl border border-line-strong font-medium text-fg"
+            >
+              Sign in
+            </a>
+            <a
+              href="/signup"
               onClick={() => setOpen(false)}
               className="mt-2 flex h-11 items-center justify-center gap-2 rounded-2xl bg-inverse font-medium text-on-inverse"
             >
